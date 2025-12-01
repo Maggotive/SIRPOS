@@ -1,0 +1,5 @@
+{
+  "name": "SwiftPOS & Admin",
+  "description": "A comprehensive Point of Sale and Administration suite for restaurants, featuring role-based access, inventory management with weighted average costing, goods receiving, and sales analytics.",
+  "requestFramePermissions": []
+}
