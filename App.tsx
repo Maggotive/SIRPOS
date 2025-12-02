@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Toaster } from 'react-hot-toast';
 import { LoginView } from './views/LoginView';
 import { AdminView } from './views/AdminView';
 import { POSView } from './views/POSView';
@@ -19,19 +20,14 @@ const App: React.FC = () => {
     setUserRole(role);
   };
 
-  if (!userRole) {
-    return <LoginView onLogin={handleLogin} />;
-  }
-
-  if (userRole === UserRole.ADMIN) {
-    return <AdminView onLogout={handleLogout} onSwitchToPos={() => handleSwitchRole(UserRole.POS)} />;
-  }
-
-  if (userRole === UserRole.POS) {
-    return <POSView onLogout={handleLogout} onSwitchToAdmin={() => handleSwitchRole(UserRole.ADMIN)} />;
-  }
-
-  return <div>Unknown Role</div>;
+  return (
+    <>
+      <Toaster position="bottom-center" toastOptions={{ duration: 3000, style: { background: '#333', color: '#fff' } }} />
+      {!userRole && <LoginView onLogin={handleLogin} />}
+      {userRole === UserRole.ADMIN && <AdminView onLogout={handleLogout} onSwitchToPos={() => handleSwitchRole(UserRole.POS)} />}
+      {userRole === UserRole.POS && <POSView onLogout={handleLogout} onSwitchToAdmin={() => handleSwitchRole(UserRole.ADMIN)} />}
+    </>
+  );
 };
 
 export default App;

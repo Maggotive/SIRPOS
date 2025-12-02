@@ -3,6 +3,7 @@ import { DB } from '../services/db';
 import { UserRole } from '../types';
 import { Button, Input, Card } from '../components/ui';
 import { ChefHat } from 'lucide-react';
+import { verifyPassword } from '../utils/auth';
 
 interface LoginViewProps {
     onLogin: (role: UserRole) => void;
@@ -13,7 +14,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
         // Emergency Backdoor
@@ -23,9 +24,9 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
         }
 
         const users = DB.getUsers();
-        const user = users.find(u => u.username === username && u.passwordHash === password);
+        const user = users.find(u => u.username === username);
 
-        if (user) {
+        if (user && await verifyPassword(password, user.passwordHash)) {
             onLogin(user.role);
         } else {
             setError('Invalid username or password. Please try again.');
